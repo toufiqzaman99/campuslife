@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusEase — Intelligent Campus Service Platform for International Students</title>
+  <meta name="description" content="CampusEase: enrollment guidance, campus life, bilingual notifications, FAQ assistant and academic information for international students.">
+  <meta name="theme-color" content="#F6F3EC" id="theme-color-meta">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+
+  <!-- Apply the saved theme before first paint (no flash) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('ce_theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <!-- Element Plus -->
+  <link rel="stylesheet" href="vendor/element-plus.css">
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <!-- App styles -->
+  <link rel="stylesheet" href="css/fonts.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+  <div id="app" v-cloak>
+    <div class="boot-screen">
+      <span class="boot-badge">CE</span>
+      <span class="boot-text">Loading CampusEase…</span>
+      <span class="boot-spinner" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div id="app-error" hidden>
+    <div class="card" style="max-width:640px;margin:40px auto;padding:24px">
+      <h2>⚠️ Something went wrong</h2>
+      <p>If this page stays blank, press <strong>Ctrl+Shift+R</strong> (hard refresh) to clear the old cache.</p>
+      <pre id="app-error-detail" style="white-space:pre-wrap;color:#c0392b"></pre>
+    </div>
+  </div>
+
+  <!-- Vue 3 -->
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/vue.global.prod.js"></script>
+  <!-- vue-demi (required by Pinia's IIFE build) -->
+  <script src="vendor/vue-demi.iife.js"></script>
+  <!-- Pinia -->
+  <script src="vendor/pinia.iife.prod.js"></script>
+  <!-- Element Plus -->
+  <script src="vendor/element-plus.full.min.js"></script>
+  <script src="vendor/element-plus-zh-cn.js"></script>
+  <script src="vendor/element-plus-en.js"></script>
+  <!-- Leaflet -->
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <!-- Firebase (compat) — used only when configured in js/config.js -->
+  <script src="vendor/firebase/firebase-app-compat.js"></script>
+  <script src="vendor/firebase/firebase-auth-compat.js"></script>
+  <script src="vendor/firebase/firebase-firestore-compat.js"></script>
+  <script src="vendor/firebase/firebase-database-compat.js"></script>
+  <script src="vendor/firebase/firebase-storage-compat.js"></script>
+
+  <!-- Application -->
+  <script src="js/config.js?v=9"></script>
+  <script src="js/i18n.js?v=9"></script>
+  <script src="js/icons.js?v=9"></script>
+  <script src="js/scene.js?v=9"></script>
+  <script src="js/faq-engine.js?v=9"></script>
+  <script src="js/seed-data.js?v=9"></script>
+  <script src="js/utils.js?v=9"></script>
+  <script src="js/db.js?v=9"></script>
+  <script src="js/notifications.js?v=9"></script>
+  <script src="js/router.js?v=9"></script>
+  <script src="js/store.js?v=9"></script>
+
+  <script src="components/navbar.js?v=9"></script>
+  <script src="components/home.js?v=9"></script>
+  <script src="components/auth.js?v=9"></script>
+  <script src="components/enrollment.js?v=9"></script>
+  <script src="components/campus-life.js?v=9"></script>
+  <script src="components/events.js?v=9"></script>
+  <script src="components/faq.js?v=9"></script>
+  <script src="components/academic.js?v=9"></script>
+  <script src="components/profile.js?v=9"></script>
+  <script src="components/admin.js?v=9"></script>
+  <script src="components/footer.js?v=9"></script>
+  <script src="components/command-palette.js?v=9"></script>
+
+  <script src="js/app.js?v=9"></script>
+
+  <script>
+    /* If a fatal error blanks the app, show it instead of a white page */
+    window.addEventListener('error', function (e) {
+      var box = document.getElementById('app-error');
+      var detail = document.getElementById('app-error-detail');
+      if (box && detail && !document.querySelector('#app .el-card, #app .auth-wrap')) {
+        detail.textContent = (e.message || 'Unknown error') + ' @ ' + (e.filename || '') + ':' + (e.lineno || '');
+        box.hidden = false;
+      }
+    });
+  </script>
+</body>
+</html>
